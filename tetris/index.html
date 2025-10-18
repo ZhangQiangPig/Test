@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>俄罗斯方块 - Tetris</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="title">Tetris</h1>
+      <div class="header-actions">
+        <button id="btn-start" class="btn">开始</button>
+        <button id="btn-pause" class="btn">暂停</button>
+        <button id="btn-restart" class="btn">重开</button>
+        <button id="btn-mute" class="btn" aria-pressed="false" title="静音">🔊</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section id="board-panel" class="board-panel">
+        <div id="board-wrapper" class="board-wrapper" aria-label="游戏棋盘">
+          <canvas id="board" class="board" aria-live="polite"></canvas>
+        </div>
+
+        <div class="touch-controls" id="touch-controls" aria-label="触控控制">
+          <div class="row">
+            <button class="tc-btn" data-action="left" aria-label="左">←</button>
+            <button class="tc-btn" data-action="down" aria-label="软降">↓</button>
+            <button class="tc-btn" data-action="right" aria-label="右">→</button>
+          </div>
+          <div class="row">
+            <button class="tc-btn" data-action="rotate-ccw" aria-label="逆时针">⟲</button>
+            <button class="tc-btn" data-action="hard-drop" aria-label="硬降">⤓</button>
+            <button class="tc-btn" data-action="rotate-cw" aria-label="顺时针">⟳</button>
+          </div>
+          <div class="row">
+            <button class="tc-btn" data-action="hold" aria-label="保留">HOLD</button>
+            <button class="tc-btn" data-action="pause" aria-label="暂停">PAUSE</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel stats">
+          <div class="stat"><span>分数</span><strong id="score">0</strong></div>
+          <div class="stat"><span>等级</span><strong id="level">1</strong></div>
+          <div class="stat"><span>消行</span><strong id="lines">0</strong></div>
+          <div class="stat"><span>最高</span><strong id="high">0</strong></div>
+        </div>
+
+        <div class="panel hold">
+          <h3>保留</h3>
+          <canvas id="hold-canvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="panel next">
+          <h3>下一个</h3>
+          <div id="next-container" class="next-list" aria-label="下一个方块预览列表"></div>
+        </div>
+
+        <div class="panel help">
+          <h3>操作</h3>
+          <ul>
+            <li>←/→ 移动</li>
+            <li>↓ 软降，空格 硬降</li>
+            <li>Z 逆时针，X 或 ↑ 顺时针</li>
+            <li>Shift 保留，P 暂停，R 重开</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <small>7-Bag 随机 | SRS 旋转 | 移动端触控支持</small>
+    </footer>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
