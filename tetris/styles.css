@@ -1,0 +1,124 @@
+/* 基础变量与暗色/浅色主题 */
+:root {
+  --bg: #f7f7f8;
+  --panel: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --accent: #4e7cf3;
+  --grid: #e0e0e6;
+  --btn-bg: #f0f2f8;
+  --btn-text: #222;
+  --btn-border: #cfd4e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101114;
+    --panel: #16181d;
+    --text: #e7e8ea;
+    --muted: #a0a7b4;
+    --accent: #74a2ff;
+    --grid: #242834;
+    --btn-bg: #1f2330;
+    --btn-text: #e7e8ea;
+    --btn-border: #2b3244;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 12px; }
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.title { margin: 0; font-size: 22px; letter-spacing: 1px; }
+.header-actions { display: flex; gap: 8px; }
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.board-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.board-wrapper {
+  width: min(90vw, 64vh);
+  aspect-ratio: 10 / 20;
+  background: var(--panel);
+  border-radius: 12px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+  padding: 8px;
+  display: grid;
+}
+.board { width: 100%; height: 100%; display: block; }
+
+.side-panel { display: grid; gap: 10px; }
+.panel {
+  background: var(--panel);
+  border-radius: 12px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+  padding: 12px;
+}
+.panel h3 { margin: 4px 0 8px; font-size: 14px; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.stat { display: flex; align-items: center; justify-content: space-between; padding: 8px; border: 1px dashed var(--grid); border-radius: 8px; }
+.stat span { color: var(--muted); font-size: 12px; }
+.stat strong { font-size: 18px; }
+
+.next-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.next-list canvas, #hold-canvas { width: 100%; height: auto; background: var(--panel); border: 1px solid var(--grid); border-radius: 8px; }
+
+.help ul { padding-left: 18px; margin: 4px 0 0; }
+.help li { margin: 2px 0; color: var(--muted); font-size: 13px; }
+
+.app-footer { text-align: center; margin-top: 10px; color: var(--muted); font-size: 12px; }
+
+/* 触控按钮，仅在移动端或粗指针设备显示 */
+.touch-controls { display: none; width: 100%; }
+.touch-controls .row { display: flex; width: 100%; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.tc-btn {
+  flex: 1 1 0;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .touch-controls { display: block; }
+}
+
+/* 方块色块阴影轻微风格（绘制在 canvas 中，此处仅保留颜色对照） */
+:root {
+  --c-i: #00f0f0; /* I */
+  --c-o: #f0f000; /* O */
+  --c-t: #a000f0; /* T */
+  --c-s: #00d000; /* S */
+  --c-z: #e00000; /* Z */
+  --c-j: #0000f0; /* J */
+  --c-l: #f0a000; /* L */
+}
